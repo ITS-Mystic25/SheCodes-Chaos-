@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Meeting Mind - Settings</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+   
+    .footer{
+      background:#1f2f5c;
+      color:#cfe0ff;
+      padding-top:50px;
+      margin-top:40px;
+    }
+
+    .footer-container{
+      max-width:1200px;
+      margin:auto;
+      display:grid;
+      grid-template-columns:2fr 1fr 1fr 1fr;
+      gap:40px;
+      padding:0 30px 40px;
+    }
+
+    .footer-col h3{
+      color:white;
+      margin-bottom:15px;
+      font-size:16px;
+      transition:.25s;
+      cursor:pointer;
+    }
+
+    .footer-col h3:hover{ color:#8fb3ff; }
+
+    .footer-col ul{ list-style:none; }
+
+    .footer-col li{
+      margin:8px 0;
+      cursor:pointer;
+      transition:.25s;
+    }
+
+    .footer-col li:hover{
+      color:white;
+      transform:translateX(4px);
+    }
+
+    .brand h2{
+      color:white;
+      margin-bottom:12px;
+      transition:.3s;
+      cursor:pointer;
+    }
+
+    .brand h2:hover{
+      color:#8fb3ff;
+      transform:scale(1.03);
+    }
+
+    .footer-bottom{
+      border-top:1px solid rgba(255,255,255,0.15);
+      margin-top:20px;
+      padding:20px 30px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      max-width:1200px;
+      margin:auto;
+    }
+
+    .socials span{
+      background:#2c46a3;
+      color:white;
+      padding:10px 14px;
+      border-radius:8px;
+      margin-left:10px;
+      cursor:pointer;
+      transition:.25s;
+      display:inline-block;
+    }
+
+    .socials span:hover{
+      background:#3f63ff;
+      transform:translateY(-2px) scale(1.05);
+    }
+
+    
+    .ai-chat-btn{
+      position:fixed;
+      bottom:25px;
+      right:25px;
+      background:#0d47a1;
+      color:white;
+      width:60px;
+      height:60px;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:26px;
+      cursor:pointer;
+      box-shadow:0 8px 20px rgba(0,0,0,0.25);
+      z-index:999;
+      transition:.3s;
+    }
+
+    .ai-chat-btn:hover{
+      transform:scale(1.1);
+      background:#1565c0;
+    }
+
+    
+    .ai-chatbox{
+      position:fixed;
+      bottom:100px;
+      right:25px;
+      width:300px;
+      background:white;
+      border-radius:14px;
+      box-shadow:0 12px 35px rgba(0,0,0,0.25);
+      display:none;
+      flex-direction:column;
+      overflow:hidden;
+      z-index:999;
+    }
+
+    .chat-header{
+      background:#0d47a1;
+      color:white;
+      padding:12px;
+      display:flex;
+      justify-content:space-between;
+      font-weight:600;
+    }
+
+    .chat-body{
+      height:260px;
+      padding:12px;
+      overflow-y:auto;
+      background:#f9fafc;
+    }
+
+    .chat-body .bot{
+      background:#e3f2fd;
+      padding:8px 10px;
+      border-radius:10px;
+      margin-bottom:8px;
+      max-width:85%;
+    }
+
+    .chat-body .user{
+      background:#0d47a1;
+      color:white;
+      padding:8px 10px;
+      border-radius:10px;
+      margin-bottom:8px;
+      margin-left:auto;
+      max-width:85%;
+    }
+
+    .chat-input{
+      display:flex;
+      border-top:1px solid #eee;
+    }
+
+    .chat-input input{
+      flex:1;
+      padding:10px;
+      border:none;
+      outline:none;
+    }
+
+    .chat-input button{
+      background:#0d47a1;
+      color:white;
+      padding:0 16px;
+      font-size:14px;
+    }
+
+    .chat-input button:hover{
+      background:#1565c0;
+    }
+
+    
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.4);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+    }
+    .login-card {
+      background: white;
+      width: 380px;
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      position: relative;
+    }
+    .login-card h2 {
+      color: #1e40af;
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+    .login-card p {
+      color: #6b7280;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+    .login-input {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 12px;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      outline: none;
+    }
+    .plan-btn {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+    .free-plan {
+      background: #eff6ff;
+      color: #2563eb;
+    }
+    .premium-plan {
+      background: #3b82f6;
+      color: white;
+    }
+    .login-submit {
+      width: 100%;
+      background: #2563eb;
+      color: white;
+      padding: 12px;
+      border-radius: 8px;
+      font-weight: 600;
+      margin-top: 15px;
+    }
+    .close-modal {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      cursor: pointer;
+      color: #9ca3af;
+      font-size: 20px;
+    }
+    
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 35px;
+background:white;
+box-shadow:0 2px 12px rgba(0,0,0,0.08);
+position:sticky;
+top:0;
+z-index:100;
+}
+
+
+.logo{
+font-size:22px;
+font-weight:700;
+color:#1a4cff;
+letter-spacing:.5px;
+}
+
+
+.nav a{
+margin:0 15px;
+text-decoration:none;
+color:#444;
+font-weight:500;
+transition:.2s;
+}
+
+.nav a:hover{
+color:#1a4cff;
+}
+
+
+.header-actions{
+display:flex;
+gap:12px;
+}
+
+
+.free-btn{
+background:#eef3ff;
+color:#1a4cff;
+border:none;
+padding:9px 16px;
+border-radius:8px;
+font-weight:600;
+cursor:pointer;
+transition:.25s;
+}
+
+.free-btn:hover{
+background:#dce6ff;
+transform:translateY(-1px);
+}
+
+
+.premium-btn{
+background:linear-gradient(135deg,#1a4cff,#4c7dff);
+color:white;
+border:none;
+padding:9px 18px;
+border-radius:8px;
+font-weight:600;
+cursor:pointer;
+transition:.25s;
+box-shadow:0 4px 12px rgba(26,76,255,.3);
+}
+
+.premium-btn:hover{
+transform:translateY(-2px);
+box-shadow:0 6px 18px rgba(26,76,255,.4);
+}
+
+
+.login-popup{
+display:none;
+position:fixed;
+inset:0;
+background:rgba(0,0,0,0.45);
+align-items:center;
+justify-content:center;
+z-index:999;
+}
+
+.login-box{
+position:relative;
+background:linear-gradient(180deg,#ffffff,#f4f7ff);
+padding:35px;
+width:340px;
+border-radius:18px;
+box-shadow:0 15px 45px rgba(0,0,0,0.25);
+text-align:center;
+animation:popup .3s ease;
+}
+
+@keyframes popup{
+from{transform:scale(.8);opacity:0}
+to{transform:scale(1);opacity:1}
+}
+
+.login-box h2{
+margin-bottom:5px;
+color:#1a4cff;
+}
+
+.subtitle{
+font-size:13px;
+color:#777;
+margin-bottom:15px;
+}
+
+
+.login-box input{
+width:100%;
+padding:11px;
+margin:8px 0;
+border-radius:8px;
+border:1px solid #d6dcff;
+outline:none;
+transition:.2s;
+}
+
+.login-box input:focus{
+border-color:#1a4cff;
+box-shadow:0 0 0 2px rgba(26,76,255,.15);
+}
+
+
+.plan-select{
+margin-top:12px;
+}
+
+.plan-select p{
+font-size:13px;
+color:#555;
+margin-bottom:6px;
+}
+
+.plan-btn{
+width:100%;
+padding:10px;
+margin:5px 0;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-weight:600;
+background:#eef2ff;
+color:#1a4cff;
+transition:.25s;
+}
+
+.plan-btn:hover{
+transform:translateY(-1px);
+}
+
+.plan-btn.premium{
+background:linear-gradient(135deg,#1a4cff,#4c7dff);
+color:white;
+}
+
+
+.plan-btn.active{
+outline:3px solid rgba(26,76,255,.35);
+}
+
+
+.selected-plan{
+margin:10px 0;
+font-size:13px;
+color:#333;
+font-weight:500;
+}
+
+
+.login-submit{
+width:100%;
+padding:11px;
+margin-top:10px;
+background:#1a4cff;
+color:white;
+border:none;
+border-radius:9px;
+font-weight:600;
+cursor:pointer;
+transition:.25s;
+}
+
+.login-submit:hover{
+background:#0033cc;
+}
+
+
+.close-btn{
+position:absolute;
+top:12px;
+right:15px;
+cursor:pointer;
+font-size:18px;
+color:#888;
+}
+
+.close-btn:hover{
+color:black;
+}
+
+
+.login-btn{
+background:white;
+color:#1a4cff;
+border:2px solid #1a4cff;
+padding:8px 18px;
+border-radius:8px;
+font-weight:600;
+cursor:pointer;
+transition:.25s;
+}
+
+.login-btn:hover{
+background:#1a4cff;
+color:white;
+transform:translateY(-1px);
+}
+.toggle-row {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 15px;
+      font-size: 14px;
+    }
+
+    .switch {
+      position: relative;
+      width: 46px;
+      height: 24px;
+    }
+
+    .switch input { display: none; }
+
+    .slider {
+      position: absolute;
+      background: #cbd5f5;
+      border-radius: 24px;
+      inset: 0;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .slider::before {
+      content: "";
+      position: absolute;
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      top: 3px;
+      background: white;
+      border-radius: 50%;
+      transition: 0.3s;
+    }
+
+    input:checked + .slider {
+      background: #3b82f6;
+    }
+
+    input:checked + .slider::before {
+      transform: translateX(22px);
+    }
+  </style>
+</head>
+
+<body class="bg-gradient-to-br from-blue-100 to-blue-300 min-h-screen flex flex-col">
+
+  <header class="header">
+
+  <div class="logo">
+    🤖 Meeting Mind
+  </div>
+
+  
+
+  <div class="header-actions">
+
+    <button class="free-btn">Free</button>
+
+    <button class="premium-btn">Premium</button>
+
+    <button class="login-btn" onclick="openLogin()">Login</button>
+
+  </div>
+
+</header>
+
+
+<div class="layout">
+
+    <div class="login-popup" id="loginPopup">
+
+  <div class="login-box">
+
+    <h2>Welcome to Meeting Mind</h2>
+    <p class="subtitle">Login & choose your plan</p>
+
+    <input type="text" id="email" placeholder="Email">
+<input type="password" id="password" placeholder="Password">
+
+    <div class="plan-select">
+      <p>Select Plan:</p>
+
+      <button class="plan-btn" onclick="selectPlan('Free')" id="freePlan">
+        Free Plan
+      </button>
+
+      <button class="plan-btn premium" onclick="selectPlan('Premium')" id="premiumPlan">
+        Premium Plan ⭐
+      </button>
+    </div>
+
+    <div class="selected-plan" id="selectedPlan">
+      No plan selected
+    </div>
+
+    <button class="login-submit" onclick="loginUser()"> Login </button>
+
+    <span class="close-btn" onclick="closeLogin()">✕</span>
+
+  </div>
+
+</div>
+
+  <div id="loginModal" class="modal-overlay">
+    <div class="login-card">
+      <span class="close-modal" onclick="toggleLoginModal()">×</span>
+      <h2>Welcome to Meeting Mind</h2>
+      <p>Login & choose your plan</p>
+      
+      <input type="email" placeholder="Email" class="login-input">
+      <input type="password" placeholder="Password" class="login-input">
+      
+      <div class="text-xs text-gray-400 mb-2 mt-2">Select Plan:</div>
+      <button class="plan-btn free-plan">Free Plan</button>
+      <button class="plan-btn premium-plan">Premium Plan ⭐</button>
+      
+      <div class="text-xs text-gray-400 mt-2 mb-4">No plan selected</div>
+      
+      <button class="login-submit">Login</button>
+    </div>
+  </div>
+
+  <div class="flex items-center justify-center mt-6 flex-grow">
+
+    <div class="bg-white rounded-2xl shadow-xl w-[95%] max-w-6xl flex overflow-hidden">
+
+      <aside class="w-64 bg-blue-50 p-6 border-r">
+        <nav class="space-y-3">
+          <a href="/index.html"  class="block text-gray-600 px-4 py-2 rounded-lg hover:bg-white hover:text-blue-600 hover:shadow hover:translate-x-1 transition-all">Dashboard</a>
+          <a href="/meetings.html" class="block text-gray-600 px-4 py-2 rounded-lg hover:bg-white hover:text-blue-600 hover:shadow hover:translate-x-1 transition-all">Meetings</a>
+          <a href="/report.html" class="block text-gray-600 px-4 py-2 rounded-lg hover:bg-white hover:text-blue-600 hover:shadow hover:translate-x-1 transition-all">Reports</a>
+          <a href="/settings.html" class="block bg-blue-600 text-white px-4 py-2 rounded-lg">Settings</a>
+        </nav>
+      </aside>
+
+      <main class="flex-1 p-8">
+
+        <h1 class="text-3xl font-bold text-gray-700 mb-6">
+          Settings
+        </h1>
+
+        <div class="flex gap-6 border-b pb-3 mb-6 text-gray-600 font-medium">
+
+          <button class="text-blue-600 border-b-2 border-blue-600 pb-1">
+            Appearance
+          </button>
+
+          <div class="relative group">
+            <button class="hover:text-blue-600 transition">AI Tuning ▾</button>
+            <div class="absolute hidden group-hover:block bg-white shadow-lg rounded-lg mt-2 w-40">
+              <a class="block px-4 py-2 hover:bg-blue-50">Model</a>
+              <a class="block px-4 py-2 hover:bg-blue-50">Temperature</a>
+            </div>
+          </div>
+
+          <div class="relative group">
+            <button class="hover:text-blue-600 transition">Integrations ▾</button>
+            <div class="absolute hidden group-hover:block bg-white shadow-lg rounded-lg mt-2 w-44">
+              <a class="block px-4 py-2 hover:bg-blue-50">Zoom</a>
+              <a class="block px-4 py-2 hover:bg-blue-50">Google Meet</a>
+            </div>
+          </div>
+        </div>
+
+        <h2 class="text-lg font-semibold mb-4">Theme & Visuals</h2>
+
+        <div class="grid grid-cols-2 gap-4 mb-8">
+          <div class="bg-blue-100 p-4 rounded-xl hover:shadow-md transition cursor-pointer">Calm Productivity</div>
+          <div class="bg-blue-600 text-white p-4 rounded-xl hover:scale-105 transition cursor-pointer">Modern & Minimal</div>
+          <div class="bg-blue-500 text-white p-4 rounded-xl hover:scale-105 transition cursor-pointer">Fast & Energetic</div>
+          <div class="bg-slate-800 text-white p-4 rounded-xl hover:scale-105 transition cursor-pointer">Dark Focus Mode</div>
+        </div>
+
+        <section>
+      <h2>Interface Refinements</h2>
+
+      <div class="toggle-row">
+        <span>High Contrast Text</span>
+        <label class="switch">
+          <input type="checkbox" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="toggle-row">
+        <span>Condensed Dashboard</span>
+        <label class="switch">
+          <input type="checkbox" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+    </section>
+
+      </main>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-col brand">
+        <h2>💡 MeetingMind</h2>
+        <p>Transform your meetings into actionable insights with AI-powered summarization.</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 MeetingMind. All rights reserved.</p>
+      <div class="socials">
+        <span>X</span><span>in</span><span>📷</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="ai-chat-btn" onclick="toggleChat()">💬</div>
+
+  <div class="ai-chatbox" id="chatbox">
+    <div class="chat-header">
+      MeetAI Assistant
+      <span style="cursor:pointer" onclick="toggleChat()">✖</span>
+    </div>
+
+    <div class="chat-body" id="chatBody">
+      <div class="bot">Hi 👋 Ask me about your meeting!</div>
+    </div>
+
+    <div class="chat-input">
+      <input type="text" id="chatInput" placeholder="Type message...">
+      <button onclick="sendMsg()">Send</button>
+    </div>
+  </div>
+
+  <script>
+    function toggleChat(){
+      const box = document.getElementById("chatbox");
+      box.style.display = box.style.display === "flex" ? "none" : "flex";
+    }
+
+    function sendMsg(){
+      const input = document.getElementById("chatInput");
+      const text = input.value.trim();
+      if(!text) return;
+
+      const body = document.getElementById("chatBody");
+
+      body.innerHTML += `<div class="user">${text}</div>`;
+
+      setTimeout(() => {
+        body.innerHTML += `<div class="bot">I’m a demo AI 🙂 Your meeting insights are shown in dashboard.</div>`;
+        body.scrollTop = body.scrollHeight;
+      }, 500);
+
+      input.value = "";
+      body.scrollTop = body.scrollHeight;
+    }
+
+  
+    function toggleLoginModal() {
+      const modal = document.getElementById("loginModal");
+      modal.style.display = modal.style.display === "flex" ? "none" : "flex";
+    }
+    
+
+function openLogin(){
+document.getElementById("loginPopup").style.display="flex";
+}
+
+function closeLogin(){
+document.getElementById("loginPopup").style.display="none";
+}
+
+
+function selectPlan(plan){
+
+document.getElementById("selectedPlan").innerText =
+"Selected Plan: " + plan;
+
+document.getElementById("freePlan").classList.remove("active");
+document.getElementById("premiumPlan").classList.remove("active");
+
+if(plan==="Free"){
+document.getElementById("freePlan").classList.add("active");
+}else{
+document.getElementById("premiumPlan").classList.add("active");
+}
+}
+
+
+function loginUser(){
+
+alert("✅ You logged in successfully!");
+
+setTimeout(()=>{
+closeLogin();
+},500);
+
+}
+  </script>
+
+</body>
+</html>
